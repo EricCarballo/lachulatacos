@@ -2,7 +2,7 @@
 
 Sitio estático para **La Chula Tacos** (street-gourmet en Navojoa, Sonora). Incluye home, menú completo, nosotros y galería con lightbox.
 
-**Repositorio:** [github.com/EricCarballo/taquerialanding](https://github.com/EricCarballo/taquerialanding)
+**Repositorio:** [github.com/EricCarballo/lachulatacos](https://github.com/EricCarballo/lachulatacos)
 
 **Stack:** [Astro 5](https://astro.build) · [Tailwind CSS v4](https://tailwindcss.com) · [React 19](https://react.dev) (isla de testimonios)
 
@@ -76,7 +76,3 @@ Ejemplo local con Vercel CLI:
 npm run build
 npx vercel --prod
 ```
-
-## IDE
-
-`.vscode/settings.json` apunta Tailwind a `src/styles/global.css` para IntelliSense v4.

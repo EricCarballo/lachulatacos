@@ -22,5 +22,13 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-# IDE (local)
+# IDE / editor (local)
 .idea/
+.vscode/
+
+# Cursor / agentes (no subir al repo de producción)
+.cursor/
+.agents/
+AGENTS.MD
+skills-lock.json
+task/
