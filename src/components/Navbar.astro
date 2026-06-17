@@ -1,0 +1,123 @@
+---
+import Button from './ui/Button.astro';
+import { navLinks, site } from '../data/site';
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-midnight/80 backdrop-blur-xl"
+  data-reveal="fade-down"
+  data-reveal-on="load"
+  data-reveal-delay="0"
+>
+  <nav
+    class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4"
+    aria-label="Principal"
+  >
+    <a href="/" class="flex shrink-0 items-center gap-2.5">
+      <img src="/logo.svg" alt="La Chula Tacos — inicio" width="40" height="40" class="h-9 w-9 sm:h-10 sm:w-10" />
+      <span class="font-display text-base leading-none tracking-tight sm:text-lg">
+        La Chula
+        <span class="block text-[10px] font-sans font-medium uppercase tracking-[0.35em] text-muted">
+          Tacos
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop -->
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-sm text-white/80 transition-colors hover:text-flame"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <Button href={site.whatsapp} variant="primary" class="hidden shrink-0 sm:inline-flex sm:text-sm">
+        <span aria-hidden="true">🔥</span>
+        {site.orderCta}
+      </Button>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-colors hover:border-flame/40 hover:bg-white/10 md:hidden"
+        aria-expanded="false"
+        aria-controls="nav-mobile-panel"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg
+          id="nav-icon-open"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          id="nav-icon-close"
+          class="hidden h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Panel móvil -->
+  <div
+    id="nav-mobile-panel"
+    class="pointer-events-none fixed inset-0 top-[57px] z-40 md:hidden"
+    hidden
+  >
+    <div
+      id="nav-backdrop"
+      class="absolute inset-0 bg-midnight/70 opacity-0 transition-opacity duration-300"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="absolute inset-x-0 top-0 max-h-[calc(100dvh-57px)] translate-y-[-8px] overflow-y-auto border-b border-white/10 bg-midnight/98 px-4 py-6 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 sm:px-6"
+      id="nav-mobile-drawer"
+    >
+      <ul class="flex flex-col gap-1">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="nav-mobile-link block rounded-xl px-4 py-3.5 font-display text-lg text-white/90 transition-colors hover:bg-white/5 hover:text-flame"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 border-t border-white/10 pt-6">
+        <Button href={site.whatsapp} variant="primary" class="w-full justify-center">
+          <span aria-hidden="true">🔥</span>
+          {site.orderCta}
+        </Button>
+        <p class="mt-4 text-center text-xs text-muted">{site.city}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script src="../scripts/navbar-menu.ts"></script>

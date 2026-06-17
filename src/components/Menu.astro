@@ -1,0 +1,43 @@
+---
+import MenuCard from './bento/MenuCard.astro';
+import Button from './ui/Button.astro';
+import Badge from './ui/Badge.astro';
+import { menuItems } from '../data/site';
+---
+
+<section id="menu" class="relative px-4 py-24 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-14 text-center" data-reveal>
+      <Badge variant="green" class="mx-auto mb-4">Las Joyas de la Corona</Badge>
+      <h2 class="font-display text-3xl font-bold sm:text-4xl md:text-5xl">
+        Lo que <span class="text-gradient-ritual">todos vienen a buscar</span>
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-muted">
+        Los platos que han hecho de La Chula un punto obligado en Navojoa. Cada bocado, una
+        experiencia.
+      </p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3 md:auto-rows-fr" data-reveal-stagger>
+      {
+        menuItems.map((item) => (
+          <MenuCard
+            badge={item.badge}
+            badgeVariant={item.badgeVariant}
+            title={item.title}
+            description={item.description}
+            price={item.price}
+            image={'image' in item ? item.image : undefined}
+            featured={'featured' in item && item.featured}
+            wide={'wide' in item && item.wide}
+            badgePrefix={'wide' in item && item.wide ? '⭐ ' : undefined}
+          />
+        ))
+      }
+    </div>
+
+    <div class="mt-10 text-center" data-reveal data-reveal-delay="200">
+      <Button href="/menu" variant="outline">Ver Menú Completo →</Button>
+    </div>
+  </div>
+</section>

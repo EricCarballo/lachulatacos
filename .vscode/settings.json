@@ -1,0 +1,10 @@
+{
+  "tailwindCSS.experimental.configFile": "./src/styles/global.css",
+  "tailwindCSS.includeLanguages": {
+    "astro": "html"
+  },
+  "tailwindCSS.emmetCompletions": true,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}

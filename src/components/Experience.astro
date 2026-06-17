@@ -1,0 +1,105 @@
+---
+import Badge from './ui/Badge.astro';
+import { experienceFeatures, salsaTags, salsaBarImage } from '../data/site';
+
+const iconMap: Record<string, string> = {
+  terrace: '🏠',
+  music: '🎵',
+  kids: '😊',
+};
+
+const accentMap: Record<string, string> = {
+  terrace: 'bg-flame/20 text-flame backdrop-blur-md',
+  music: 'bg-guac/20 text-guac backdrop-blur-md',
+  kids: 'bg-flame/20 text-flame backdrop-blur-md',
+};
+---
+
+<section id="experiencia" class="relative px-4 py-24 sm:px-6">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,87,34,0.06)_0%,transparent_55%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-6xl">
+    <div class="mb-14 text-center" data-reveal>
+      <Badge variant="muted" class="mx-auto mb-4">La Experiencia</Badge>
+      <h2 class="font-display text-3xl font-bold sm:text-4xl md:text-5xl">
+        Más que tacos,
+        <span class="text-gradient-ritual"> es un ritual</span>
+      </h2>
+    </div>
+
+    <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+      {
+        experienceFeatures.map((feature) => (
+          <article class="card-surface group relative min-h-[280px] overflow-hidden transition-all duration-500 hover:border-guac/30">
+            <img
+              src={feature.image}
+              alt={feature.title}
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="600"
+              class="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-60"
+            />
+            <div class="absolute inset-0 bg-linear-to-t from-midnight via-midnight/85 to-midnight/30" />
+            <div class="relative z-10 flex h-full min-h-[280px] flex-col justify-end p-6">
+              <div
+                class:list={[
+                  'mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl',
+                  accentMap[feature.icon],
+                ]}
+                aria-hidden="true"
+              >
+                {iconMap[feature.icon]}
+              </div>
+              <h3 class="font-display text-xl font-bold">{feature.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/75">{feature.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <article class="card-surface group relative min-h-[280px] overflow-hidden md:min-h-[320px]" data-reveal="scale-in">
+      <img
+        src={salsaBarImage}
+        alt="Barra de salsas y complementos en La Chula Tacos, Navojoa"
+        loading="lazy"
+        decoding="async"
+        width="1200"
+        height="800"
+        class="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-55"
+      />
+      <div class="absolute inset-0 bg-linear-to-r from-midnight via-midnight/90 to-midnight/50" />
+      <div class="relative z-10 grid gap-8 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+        <div>
+          <h3 class="font-display text-2xl font-bold md:text-4xl">Barra Infinita de Salsas</h3>
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/75 md:text-base">
+            Variedad total de aderezos, guacamole real y verduras frescas para armar el taco al
+            gusto. Tu mesa, tus reglas, tu combinación perfecta.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {
+              salsaTags.map((tag) => (
+                <li>
+                  <span class="rounded-full border border-white/10 bg-midnight/60 px-3 py-1.5 text-xs text-white/90 backdrop-blur-sm">
+                    {tag}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div
+          class="mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-guac/30 bg-guac/10 text-6xl backdrop-blur-sm md:mx-0"
+          aria-hidden="true"
+        >
+          🥑
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

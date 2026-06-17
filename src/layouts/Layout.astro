@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import CursorGlow from '../components/CursorGlow.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { site, seo } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  preloadImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = seo.pages.home.title,
+  description = seo.pages.home.description,
+  preloadImage,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, seo.baseUrl);
+const ogImage = new URL(seo.defaultImage, seo.baseUrl).href;
+const keywords = seo.keywords.join(', ');
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="geo.region" content="MX-SON" />
+    <meta name="geo.placename" content="Navojoa" />
+    <meta name="geo.position" content={`${seo.geo.latitude};${seo.geo.longitude}`} />
+    <meta name="ICBM" content={`${seo.geo.latitude}, ${seo.geo.longitude}`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    {
+      preloadImage && (
+        <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={seo.locale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${site.name} — carne asada premium en ${site.city}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <title>{title}</title>
+    <JsonLd />
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-lg focus:bg-flame focus:px-4 focus:py-2 focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+    <CursorGlow />
+    <div class="relative z-10">
+      <Navbar />
+      <main id="contenido-principal">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script src="../scripts/scroll-animations.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>

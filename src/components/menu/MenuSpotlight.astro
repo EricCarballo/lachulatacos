@@ -1,0 +1,39 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  price: string;
+  image: string;
+  tag?: string;
+  reverse?: boolean;
+}
+
+const { name, description, price, image, tag, reverse = false } = Astro.props;
+---
+
+<li
+  class:list={[
+    'group mb-6 overflow-hidden rounded-sm border border-white/10 bg-charcoal/50',
+    reverse && 'md:flex-row-reverse',
+  ]}
+>
+  <article class="flex flex-col md:flex-row">
+    <div class="relative aspect-4/3 w-full shrink-0 md:aspect-auto md:w-[42%]">
+      <img
+        src={image}
+        alt={name}
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div class="absolute inset-0 bg-linear-to-t from-charcoal/80 via-transparent to-transparent md:bg-linear-to-r md:from-charcoal/90 md:via-charcoal/20 md:to-transparent"></div>
+    </div>
+    <div class="flex flex-1 flex-col justify-center border-t border-white/10 p-6 md:border-t-0 md:border-l md:px-8 md:py-8">
+      {tag && (
+        <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-flame">{tag}</p>
+      )}
+      <h3 class="font-display text-2xl font-bold text-white sm:text-3xl">{name}</h3>
+      <p class="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">{description}</p>
+      <p class="mt-5 font-display text-2xl font-bold text-flame">{price}</p>
+    </div>
+  </article>
+</li>

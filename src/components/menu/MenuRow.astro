@@ -1,0 +1,35 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  price: string;
+  tag?: string;
+}
+
+const { name, description, price, tag } = Astro.props;
+---
+
+<li class="group border-b border-white/10 py-5 first:pt-0 last:border-b-0">
+  <div class="flex items-baseline gap-3">
+    <h3 class="shrink-0 font-display text-lg font-semibold text-white transition-colors group-hover:text-flame-bright sm:text-xl">
+      {name}
+    </h3>
+    <span
+      class="mb-1 min-w-4 flex-1 border-b border-dotted border-white/25"
+      aria-hidden="true"
+    ></span>
+    <span class="shrink-0 font-display text-lg font-bold tabular-nums text-flame sm:text-xl">
+      {price}
+    </span>
+  </div>
+  <div class="mt-2 flex flex-wrap items-start gap-x-3 gap-y-1">
+    <p class="text-sm leading-relaxed text-muted">{description}</p>
+    {
+      tag && (
+        <span class="shrink-0 text-[10px] font-bold uppercase tracking-[0.15em] text-guac">
+          — {tag}
+        </span>
+      )
+    }
+  </div>
+</li>

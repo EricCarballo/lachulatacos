@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MenuFull from '../components/menu/MenuFull.astro';
+import { seo } from '../data/site';
+
+const { title, description } = seo.pages.menu;
+---
+
+<Layout title={title} description={description}>
+  <MenuFull />
+</Layout>

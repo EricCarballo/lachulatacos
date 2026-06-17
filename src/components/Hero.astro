@@ -1,0 +1,94 @@
+---
+import Button from './ui/Button.astro';
+import Badge from './ui/Badge.astro';
+import { site, seo } from '../data/site';
+
+const heroImage = seo.defaultImage;
+---
+
+<section
+  id="inicio"
+  class="relative flex min-h-dvh flex-col justify-center overflow-hidden pt-20"
+>
+  <img
+    src={heroImage}
+    alt="Tacos de carne asada premium a la parrilla en La Chula Tacos, Navojoa"
+    class="animate-hero-zoom absolute inset-0 h-full w-full object-cover"
+    width="1920"
+    height="1080"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="absolute inset-0 bg-linear-to-b from-midnight/70 via-midnight/85 to-midnight" />
+  <div
+    class="animate-glow-pulse absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,87,34,0.08)_0%,transparent_60%)]"
+  >
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
+    <div data-reveal="load" data-reveal-delay="200">
+      <Badge variant="outline" class="mx-auto mb-6">
+        <span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-flame" aria-hidden="true"></span>
+        Abierto todas las noches en Navojoa
+      </Badge>
+    </div>
+
+    <h1
+      class="font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+      data-reveal="load"
+      data-reveal-delay="350"
+    >
+      La esquina
+      <span class="text-gradient-flame"> más sagrada</span>
+      <br />
+      de Navojoa.
+    </h1>
+
+    <p
+      class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
+      data-reveal="load"
+      data-reveal-delay="500"
+    >
+      Cortes de calidad premium asados a los tres cuartos perfectos, servidos en un ambiente al
+      aire libre donde el fuego nunca se apaga.
+    </p>
+
+    <div
+      class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+      data-reveal="load"
+      data-reveal-delay="650"
+    >
+      <Button href="/menu" variant="primary">
+        <span aria-hidden="true">🔥</span>
+        Ver el Menú →
+      </Button>
+      <Button href={site.maps} variant="ghost">
+        <span aria-hidden="true">📍</span>
+        Cómo Llegar
+      </Button>
+    </div>
+  </div>
+
+  <div
+    class="relative z-10 mx-auto flex w-full max-w-4xl flex-wrap items-center justify-center gap-4 border-t border-white/10 px-4 py-6 text-xs text-muted sm:gap-8 sm:text-sm"
+    data-reveal="load"
+    data-reveal-delay="800"
+  >
+    <span class="flex items-center gap-1.5">
+      <span class="text-flame" aria-hidden="true">★★★★★</span>
+      {site.rating} en Google
+    </span>
+    <span class="hidden h-4 w-px bg-white/20 sm:block" aria-hidden="true"></span>
+    <span>Terraza al aire libre</span>
+    <span class="hidden h-4 w-px bg-white/20 sm:block" aria-hidden="true"></span>
+    <span>{site.city}</span>
+  </div>
+
+  <a
+    href="#menu"
+    class="relative z-10 mx-auto mb-8 flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/20 text-white/60"
+    aria-label="Desplazarse al menú"
+  >
+    ↓
+  </a>
+</section>

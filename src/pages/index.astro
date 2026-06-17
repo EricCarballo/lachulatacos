@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Menu from '../components/Menu.astro';
+import Experience from '../components/Experience.astro';
+import Testimonials from '../components/Testimonials.jsx';
+import { seo } from '../data/site';
+
+const { title, description } = seo.pages.home;
+---
+
+<Layout title={title} description={description} preloadImage={seo.defaultImage}>
+  <Hero />
+  <Menu />
+  <Experience />
+  <Testimonials client:visible />
+</Layout>

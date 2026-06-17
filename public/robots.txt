@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lachulatacosmx.netlify.app/sitemap-index.xml

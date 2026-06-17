@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/playfair-display/600-italic.css';
+
+@source '../**/*.{astro,html,js,jsx,ts,tsx}';
+
+@theme {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+
+  --color-midnight: #0b0b0b;
+  --color-charcoal: #141414;
+  --color-card: #1a1a1a;
+  --color-card-border: #2a2a2a;
+  --color-flame: #ff5722;
+  --color-flame-bright: #ff7a00;
+  --color-flame-deep: #ff4500;
+  --color-guac: #a3e635;
+  --color-guac-muted: #84cc16;
+  --color-muted: #a3a3a3;
+}
+
+@layer base {
+  body {
+    @apply bg-midnight font-sans text-white antialiased;
+  }
+
+  ::selection {
+    @apply bg-flame/40 text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient-flame {
+    @apply bg-linear-to-r from-flame-bright via-flame to-flame-deep bg-clip-text text-transparent;
+  }
+
+  .text-gradient-ritual {
+    @apply bg-linear-to-r from-flame-bright via-flame to-guac bg-clip-text text-transparent;
+  }
+
+  .glow-flame {
+    box-shadow:
+      0 0 40px rgb(255 87 34 / 0.25),
+      0 0 80px rgb(255 122 0 / 0.12);
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-card-border bg-card/80 backdrop-blur-sm;
+  }
+
+  /* ── Scroll & load animations ── */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-down {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slide-left {
+    from {
+      opacity: 0;
+      transform: translateX(32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-right {
+    from {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  [data-reveal].is-visible,
+  [data-reveal-stagger].is-visible > * {
+    animation-duration: 0.75s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: forwards;
+  }
+
+  [data-reveal].is-visible,
+  [data-reveal='load'].is-visible {
+    animation-name: fade-up;
+  }
+
+  [data-reveal='fade-down'].is-visible {
+    animation-name: fade-down;
+  }
+
+  [data-reveal='fade-in'].is-visible {
+    animation-name: fade-in;
+  }
+
+  [data-reveal='scale-in'].is-visible {
+    animation-name: scale-in;
+  }
+
+  [data-reveal='slide-left'].is-visible {
+    animation-name: slide-left;
+  }
+
+  [data-reveal='slide-right'].is-visible {
+    animation-name: slide-right;
+  }
+
+  [data-reveal-stagger].is-visible > * {
+    animation-name: fade-up;
+  }
+
+  [data-reveal-stagger].is-visible > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  [data-reveal-stagger].is-visible > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  [data-reveal-stagger].is-visible > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  [data-reveal-stagger].is-visible > *:nth-child(4) {
+    animation-delay: 240ms;
+  }
+  [data-reveal-stagger].is-visible > *:nth-child(5) {
+    animation-delay: 320ms;
+  }
+  [data-reveal-stagger].is-visible > *:nth-child(6) {
+    animation-delay: 400ms;
+  }
+  [data-reveal-stagger].is-visible > *:nth-child(n + 7) {
+    animation-delay: 480ms;
+  }
+
+  .animate-hero-zoom {
+    animation: hero-zoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal-stagger] > * {
+      opacity: 1;
+      animation: none !important;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+---
+import Button from './ui/Button.astro';
+import { site } from '../data/site';
+---
+
+<footer id="ubicacion" class="border-t border-white/5 px-4 py-16 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+      <div>
+        <p class="font-display text-2xl font-bold">
+          Te vemos esta noche <span class="text-gradient-flame">junto al fuego.</span>
+        </p>
+        <p class="mt-3 text-sm text-muted">{site.hours}</p>
+      </div>
+
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-flame">Ubicación</h3>
+        <p class="text-sm text-muted">{site.city}</p>
+        <Button href={site.maps} variant="ghost" class="mt-4 text-sm">
+          Abrir en Google Maps →
+        </Button>
+      </div>
+
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-guac">Pedidos</h3>
+        <Button href={site.whatsapp} variant="primary" class="w-full sm:w-auto">
+          WhatsApp para pedir
+        </Button>
+        <div class="mt-4 flex gap-4">
+          <a
+            href={site.social.instagram}
+            class="text-sm text-muted transition-colors hover:text-flame"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a
+            href={site.social.facebook}
+            class="text-sm text-muted transition-colors hover:text-flame"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-12 border-t border-white/5 pt-8 text-center text-xs text-muted" data-reveal="fade-in">
+      © {new Date().getFullYear()} {site.name}. Navojoa, Sonora. | Desarrollado por Eric Carballo ericjasiel.11@gmail.com
+    </p>
+  </div>
+</footer>

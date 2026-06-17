@@ -1,0 +1,164 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import { galleryPage, site } from '../../data/site';
+
+const { hero, filters, items } = galleryPage;
+---
+
+<section class="relative overflow-hidden bg-midnight pb-28 pt-24 sm:pt-28">
+  <div
+    class="animate-glow-pulse pointer-events-none absolute -left-20 top-32 h-72 w-72 rounded-full bg-flame/10 blur-[90px]"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute right-0 top-1/2 h-96 w-96 rounded-full bg-guac/10 blur-[100px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <header class="mb-10 text-center lg:mb-14" data-reveal>
+      <Badge variant="orange" class="mx-auto mb-4">Galería</Badge>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {hero.title}
+        <span class="text-gradient-flame"> {hero.titleHighlight}</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        {hero.subtitle}
+      </p>
+    </header>
+
+    <!-- Filtros -->
+    <nav
+      class="sticky top-17 z-30 -mx-4 mb-8 flex justify-center border-b border-white/10 bg-midnight/90 px-4 py-4 backdrop-blur-lg sm:-mx-6 sm:mb-10"
+      aria-label="Filtrar galería"
+      data-reveal="fade-in"
+    >
+      <ul
+        class="flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
+        id="gallery-filters"
+      >
+        {
+          filters.map((filter, i) => (
+            <li class="shrink-0">
+              <button
+                type="button"
+                data-filter={filter.id}
+                class:list={[
+                  'gallery-filter rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all',
+                  i === 0
+                    ? 'is-active border-flame/50 bg-flame/15 text-flame'
+                    : 'border-white/10 bg-white/5 text-white/60 hover:border-white/25 hover:text-white',
+                ]}
+              >
+                {filter.label}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Grid bento -->
+    <ul
+      class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:auto-rows-[200px]"
+      id="gallery-grid"
+      data-reveal-stagger
+    >
+      {
+        items.map((item) => (
+          <li
+            data-category={item.category}
+            class:list={[
+              'gallery-item group relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 transition-all duration-500 hover:border-flame/30',
+              item.featured ? 'col-span-2 row-span-2 md:col-span-2 md:row-span-2' : 'col-span-1 row-span-1',
+            ]}
+          >
+            <button
+              type="button"
+              class="gallery-trigger relative block h-full min-h-[160px] w-full cursor-zoom-in text-left md:min-h-0"
+              data-src={item.src}
+              data-caption={item.caption}
+              data-alt={item.alt}
+              aria-label={`Ver imagen: ${item.caption}`}
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-linear-to-t from-midnight/95 via-midnight/20 to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+              <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <span class="mb-1 inline-block rounded-full bg-midnight/70 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-guac backdrop-blur-sm">
+                  {item.category}
+                </span>
+                <p class="font-display text-sm font-semibold text-white sm:text-base">{item.caption}</p>
+              </div>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 text-center text-xs text-muted" id="gallery-empty" hidden>
+      No hay fotos en esta categoría por ahora.
+    </p>
+
+    <!-- CTA Instagram -->
+    <div
+      class="mt-14 flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-linear-to-br from-card/60 to-midnight p-8 text-center sm:flex-row sm:justify-between sm:text-left"
+      data-reveal
+    >
+      <div>
+        <p class="font-display text-xl font-bold text-white">¿Quieres ver más?</p>
+        <p class="mt-1 text-sm text-muted">Síguenos en redes para fotos del día a día.</p>
+      </div>
+      <Button href={site.social.instagram} variant="primary" class="shrink-0">
+        Ver Instagram →
+      </Button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div
+  id="gallery-lightbox"
+  class="fixed inset-0 z-100 flex items-center justify-center bg-midnight/95 p-4 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-md"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Vista ampliada de imagen"
+  hidden
+>
+  <button
+    type="button"
+    id="gallery-lightbox-close"
+    class="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"
+    aria-label="Cerrar"
+  >
+    ✕
+  </button>
+  <figure class="relative max-h-[85dvh] max-w-4xl">
+    <img id="gallery-lightbox-img" src="" alt="" class="max-h-[75dvh] w-auto rounded-2xl object-contain" />
+    <figcaption id="gallery-lightbox-caption" class="mt-4 text-center font-display text-lg text-white"></figcaption>
+  </figure>
+</div>
+
+<style>
+  .gallery-filter.is-active {
+    border-color: rgb(255 87 34 / 0.5);
+    background-color: rgb(255 87 34 / 0.15);
+    color: var(--color-flame);
+  }
+  .gallery-item.is-hidden {
+    display: none;
+  }
+  #gallery-lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+
+<script src="../../scripts/gallery.ts"></script>
