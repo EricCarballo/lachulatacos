@@ -2,7 +2,7 @@
 
 Sitio estático para **La Chula Tacos** (street-gourmet en Navojoa, Sonora). Incluye home, menú completo, nosotros y galería con lightbox.
 
-> Parte del monorepo `landing-lachulatacos`. Agentes y skills viven en la raíz del repo; este directorio es la app Astro desplegable.
+**Repositorio:** [github.com/EricCarballo/taquerialanding](https://github.com/EricCarballo/taquerialanding)
 
 **Stack:** [Astro 5](https://astro.build) · [Tailwind CSS v4](https://tailwindcss.com) · [React 19](https://react.dev) (isla de testimonios)
 
@@ -64,9 +64,8 @@ Imágenes nuevas: colócalas en `public/imgs/` y referencia con `/imgs/nombre.jp
 
 ## Despliegue
 
-El build es **estático**. Configura el host con **base directory** `lachulatacos` (monorepo):
+El build es **estático**. En Netlify o Vercel conecta este repositorio directamente:
 
-- **Base directory:** `lachulatacos`
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
 - **Node:** 20 o superior
@@ -74,12 +73,10 @@ El build es **estático**. Configura el host con **base directory** `lachulataco
 Ejemplo local con Vercel CLI:
 
 ```sh
-cd lachulatacos
 npm run build
 npx vercel --prod
 ```
 
 ## IDE
 
-Desde la raíz del repo, `.vscode/settings.json` apunta Tailwind a `lachulatacos/src/styles/global.css`. Si abres solo la carpeta `lachulatacos/` como workspace, usa la config local en `lachulatacos/.vscode/`.
-# lachulatacos
+`.vscode/settings.json` apunta Tailwind a `src/styles/global.css` para IntelliSense v4.
